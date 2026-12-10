@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block titel %}Overzicht{% endblock %}
+
+{% block inhoud %}
+<h1>Alle taken</h1>
+
+<table>
+    <tr>
+        <th>Taak</th>
+        <th>Vak</th>
+        <th>Deadline</th>
+        <th>Status</th>
+    </tr>
+    {% for taak in taken %}
+    <tr class="{{ 'te-laat' if taak.te_laat }}">
+        <td><a href="{{ url_for('taak_detail', taak_id=taak.id) }}">{{ taak.titel }}</a></td>
+        <td><a href="{{ url_for('vak_detail', vak_id=taak.vak_id) }}">{{ taak.vak_naam }}</a></td>
+        <td>{{ taak.deadline }}</td>
+        <td>
+            {% if taak.klaar %}
+                <span class="klaar">✔ Klaar</span>
+            {% elif taak.te_laat %}
+                ⚠ Te laat
+            {% else %}
+                Niet klaar
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

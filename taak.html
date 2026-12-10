@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block titel %}{{ taak.titel }}{% endblock %}
+
+{% block inhoud %}
+<h1>{{ taak.titel }}</h1>
+
+<ul>
+    <li><strong>Vak:</strong> <a href="{{ url_for('vak_detail', vak_id=vak.id) }}">{{ vak.naam }}</a></li>
+    <li><strong>Docent:</strong> {{ vak.docent }}</li>
+    <li><strong>Deadline:</strong> {{ taak.deadline }}</li>
+    <li><strong>Status:</strong>
+        {% if taak.klaar %}
+            <span class="klaar">✔ Klaar</span>
+        {% elif taak.te_laat %}
+            <span class="te-laat">⚠ Deadline verstreken</span>
+        {% else %}
+            Open
+        {% endif %}
+    </li>
+</ul>
+
+{% if not taak.klaar %}
+<form method="post" action="{{ url_for('taak_afvinken', taak_id=taak.id) }}">
+    <button type="submit">✔ Klaar</button>
+</form>
+{% endif %}
+
+<p><a href="{{ url_for('overzicht') }}">← Terug naar overzicht</a></p>
+{% endblock %}

@@ -1,0 +1,22 @@
+{
+  "vakken": [
+    {
+      "id": 1,
+      "naam": "Informatica voor IoT 2",
+      "docent": "Vincent Peters",
+      "canvas_id": 63423
+    },
+    {
+      "id": 2,
+      "naam": "Professionele ontwikkeling 2",
+      "docent": "Vincent Peters",
+      "canvas_id": 63425
+    },
+    {
+      "id": 3,
+      "naam": "Embedded systemen: Connecties",
+      "docent": "Hans Van Gompel",
+      "canvas_id": 63428
+    }
+  ]
+}
